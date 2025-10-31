@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>miaw</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN PAGE -->
+    <div id="login-screen">
+      <h1 class="floating">Meowmory gamee</h1>
+      <p class="subtitle">mencari ibu zuko dan adik cilok</p>
+      
+      <div class="input-group">
+        <input type="text" id="username" placeholder="masukkan nama cuy"/>
+      </div>
+      
+      <button class="btn" onclick="startGame()">
+        <i class="fas fa-paw"></i> leggoo mainn
+      </button>
+      
+      <div class="game-footer">
+        <p>yaa intinya ini game matching gt ya jir</p>
+      </div>
+    </div>
+
+    <!-- GAME PAGE -->
+    <div id="game-screen" class="hidden">
+      <div id="game-header">
+        <h2 id="greet">hallooo, Player!</h2>
+        <div id="timer">⏱️ Time: <span id="time">0</span>s</div>
+        <div class="game-controls">
+          <button class="control-btn" id="mute-btn" title="Toggle sound">
+            <i class="fas fa-volume-up"></i>
+          </button>
+          <button class="control-btn" id="restart-btn" title="Restart game">
+            <i class="fas fa-redo"></i>
+          </button>
+          <button class="control-btn" id="quit-btn" title="Quit to menu">
+            <i class="fas fa-home"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="board" id="board"></div>
+      
+      <div id="result" class="hidden">
+        <div class="celebration">🎉</div>
+        <h2>GACOORRRRRRR</h2>
+        <p id="result-text">dah menang, gt doang WKAKAKAKAKK</p>
+        <button class="btn" id="play-again-btn">
+          <i class="fas fa-redo"></i> main lagii
+        </button>
+      </div>
+      
+      <div class="game-footer">
+        <p>R to restart • Q to quit</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bgm" src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" loop></audio>
+  <audio id="flip-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-card-flip-2038.mp3"></audio>
+  <audio id="match-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3"></audio>
+  <audio id="win-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
