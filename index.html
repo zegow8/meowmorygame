@@ -1,74 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>miaw</title>
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Meowmory Game</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- LOGIN PAGE -->
-    <div id="login-screen">
-      <h1 class="floating">Meowmory gamee</h1>
-      <p class="subtitle">mencari ibu zuko dan adik cilok</p>
-      
-      <div class="input-group">
-        <input type="text" id="username" placeholder="masukkan nama cuy"/>
-      </div>
-      
-      <button class="btn" onclick="startGame()">
-        <i class="fas fa-paw"></i> leggoo mainn
-      </button>
-      
-      <div class="game-footer">
-        <p>yaa intinya ini game matching gt ya jir</p>
-      </div>
-    </div>
-
-    <!-- GAME PAGE -->
-    <div id="game-screen" class="hidden">
-      <div id="game-header">
-        <h2 id="greet">hallooo, Player!</h2>
-        <div id="timer">⏱️ Time: <span id="time">0</span>s</div>
-        <div class="game-controls">
-          <button class="control-btn" id="mute-btn" title="Toggle sound">
-            <i class="fas fa-volume-up"></i>
-          </button>
-          <button class="control-btn" id="restart-btn" title="Restart game">
-            <i class="fas fa-redo"></i>
-          </button>
-          <button class="control-btn" id="quit-btn" title="Quit to menu">
-            <i class="fas fa-home"></i>
-          </button>
+    <div id="gameWrapper">
+        <!-- HEADER / HUD DI LUAR CANVAS -->
+        <div id="gameHeader">
+            <div class="hud-left">
+                <div id="movesDisplay">🔢 0</div>
+                <div id="matchesDisplay">✅ 0/8</div>
+            </div>
+            <div class="hud-right">
+                <div id="timerDisplay">⏱️ 0s</div>
+            </div>
         </div>
-      </div>
-      
-      <div class="board" id="board"></div>
-      
-      <div id="result" class="hidden">
-        <div class="celebration">🎉</div>
-        <h2>GACOORRRRRRR</h2>
-        <p id="result-text">dah menang, gt doang WKAKAKAKAKK</p>
-        <button class="btn" id="play-again-btn">
-          <i class="fas fa-redo"></i> main lagii
-        </button>
-      </div>
-      
-      <div class="game-footer">
-        <p>R to restart • Q to quit</p>
-      </div>
+
+        <!-- GAME CONTAINER (Canvas) -->
+        <div id="gameContainer">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <!-- HP CONTROLS (Klik Kartu) -->
+        <div id="hpControls">
+            <div class="hp-hint">👆 Tap kartu untuk membuka</div>
+        </div>
+
+        <!-- NAME SCREEN -->
+        <div id="nameScreen" class="overlay active">
+            <div class="screen-content">
+                <h1 class="game-title">🐱 MEOWMORY GAME</h1>
+                <p class="subtitle">masukin nama yaa :</p>
+                <div class="input-wrapper">
+                    <input type="text" id="nameInput" maxlength="15" placeholder="Ketik nama..." autofocus />
+                </div>
+                <p id="nameHint" class="hint">Tekan ENTER buat mulai</p>
+            </div>
+        </div>
+
+        <!-- GAME OVER -->
+        <div id="gameoverScreen" class="overlay">
+            <div class="screen-content">
+                <h2 class="status-title">💀 GAME OVER</h2>
+                <p class="gameover-sub">Waktu habis!</p>
+                <div class="menu-options">
+                    <button class="menu-btn restart-btn">🔄 Restart</button>
+                    <button class="menu-btn quit-btn">🚪 Keluar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WIN SCREEN -->
+        <div id="winScreen" class="overlay">
+            <div class="screen-content win-content">
+                <h2 class="win-title">🎉 GACOOORRR</h2>
+                <p id="winPlayerName" class="win-name">Player</p>
+                <p class="win-sub">kamu menang ✨</p>
+                <p id="winStats" class="win-stats">Moves: 0 | Time: 0s</p>
+                <div class="decor-line gold"></div>
+                <div class="menu-options">
+                    <button class="menu-btn win-restart">🔄 Main Lagi</button>
+                    <button class="menu-btn win-quit">🚪 Keluar</button>
+                </div>
+                <div class="champ-text">✦ kemren bamngat ✦</div>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- AUDIO -->
-  <audio id="bgm" src="https://assets.mixkit.co/music/preview/mixkit-game-show-suspense-waiting-667.mp3" loop></audio>
-  <audio id="flip-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-card-flip-2038.mp3"></audio>
-  <audio id="match-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3"></audio>
-  <audio id="win-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3"></audio>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
